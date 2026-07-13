@@ -1,0 +1,63 @@
+<?php ob_start(); require_once 'navbar.php'; require_once 'header.php'; require_once 'config/db.php'; ?>
+<?php
+	$err = '';
+	if ($_SERVER["REQUEST_METHOD"] == "POST") {
+		if (empty($_POST["mathe_BH"]) || empty($_POST["sdt_KH"])) {
+			$err = "Vui lòng nhập đầy đủ thông tin của Quý khách!";
+		} else {
+			$_SESSION['mathe'] = trim($_POST['mathe_BH']);
+			$_SESSION['sdt']   = trim($_POST['sdt_KH']);
+			header('location: hienthi.php');
+			exit;
+		}
+	}
+?>
+<style>
+	.idp-tracuu{max-width:1120px;margin:0 auto;padding:28px 16px 56px;font-family:'Be Vietnam Pro',sans-serif;}
+	.idp-tracuu .idp-title{text-align:center;color:#17469e;font-weight:700;font-size:clamp(20px,3vw,30px);letter-spacing:.5px;margin:8px 0 26px;text-transform:uppercase;}
+	.idp-cards{display:flex;gap:26px;justify-content:center;align-items:stretch;flex-wrap:wrap;perspective:1400px;}
+	.idp-card{flex:1 1 460px;max-width:520px;background:linear-gradient(160deg,#ffffff,#f4f7fd);border-radius:20px;box-shadow:0 14px 34px rgba(20,50,120,.14),0 3px 8px rgba(0,0,0,.06);padding:12px;transition:transform .4s cubic-bezier(.2,.7,.3,1),box-shadow .4s ease;will-change:transform;}
+	.idp-card:hover{transform:translateY(-8px) rotateX(3deg);box-shadow:0 26px 60px rgba(20,50,120,.26),0 8px 18px rgba(0,0,0,.10);}
+	.idp-media{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 10px 26px rgba(20,50,120,.20),0 2px 6px rgba(0,0,0,.08);}
+	.idp-media img{display:block;width:100%;height:auto;transition:transform .6s cubic-bezier(.2,.7,.3,1);}
+	.idp-card:hover .idp-media img{transform:scale(1.05);}
+	.idp-media::after{content:"";position:absolute;top:0;left:-120%;width:70%;height:100%;background:linear-gradient(120deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.65) 50%,rgba(255,255,255,0) 100%);transform:skewX(-22deg);pointer-events:none;}
+	.idp-card:hover .idp-media::after{animation:idp-shine 1s ease forwards;}
+	@keyframes idp-shine{0%{left:-120%;}100%{left:130%;}}
+	.idp-cap{text-align:center;font-size:13px;color:#8a93a5;margin-top:10px;letter-spacing:.4px;}
+	.idp-sub{text-align:center;color:#17469e;font-size:clamp(15px,1.8vw,18px);margin:30px 0 20px;}
+	.idp-form{max-width:560px;margin:0 auto;}
+	.idp-form .form-control{border-radius:12px;padding:14px 18px;font-size:16px;border:1px solid #d8dee9;margin-bottom:16px;box-shadow:none;}
+	.idp-form .form-control:focus{border-color:#17469e;box-shadow:0 0 0 3px rgba(23,70,158,.12);}
+	.idp-btn{width:100%;border:none;border-radius:12px;background:linear-gradient(90deg,#17469e,#2c6bd6);color:#fff;font-weight:600;font-size:17px;padding:14px;cursor:pointer;transition:filter .2s ease;}
+	.idp-btn:hover{filter:brightness(1.08);}
+	.idp-err{max-width:560px;margin:0 auto 16px;background:#fdecec;color:#c0392b;border:1px solid #f5c6cb;border-radius:10px;padding:12px 16px;text-align:center;font-size:15px;}
+	@media(max-width:640px){.idp-cards{gap:18px;}.idp-card{flex:1 1 100%;}}
+</style>
+
+<div class="idp-tracuu">
+	<h2 class="idp-title">Tra cứu thông tin bảo hành</h2>
+
+	<div class="idp-cards">
+		<div class="idp-card">
+			<div class="idp-media"><img src="img/idpi_front.jpg" alt="Thẻ bảo hành IDPI - mặt trước"></div>
+			<div class="idp-cap">Mặt trước</div>
+		</div>
+		<div class="idp-card">
+			<div class="idp-media"><img src="img/idpi_back.jpg" alt="Thẻ bảo hành IDPI - mặt sau"></div>
+			<div class="idp-cap">Mặt sau</div>
+		</div>
+	</div>
+
+	<p class="idp-sub">Vui lòng điền mã thẻ để tra cứu thông tin nguồn gốc xuất xứ vật liệu.</p>
+
+	<?php if ($err) { echo '<div class="idp-err">'.htmlspecialchars($err).'</div>'; } ?>
+
+	<form class="idp-form" method="POST">
+		<input type="text" name="mathe_BH" class="form-control" placeholder="Nhập mã thẻ">
+		<input type="text" name="sdt_KH" class="form-control" placeholder="Nhập mật khẩu ( Mặc định là 0000 )">
+		<button id="truycap" type="submit" class="idp-btn">Tra cứu</button>
+	</form>
+</div>
+
+<?php require_once 'footer.php'; ?>
